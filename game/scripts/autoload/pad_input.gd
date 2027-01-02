@@ -105,6 +105,16 @@ var aim_assist := true
 ## Rumble (white paper chapter 16, step 7): a controller shakes for a bite, a
 ## snapped line and a catch. On by default; Settings › Controls.
 var rumble := true
+## The new fishing fight's reel at a computer (Deovandski, 2027-01-02: "we need
+## to take into account trackpads which is like mouse but worse so scrolling
+## does not work"; white paper chapter 18): "auto", "mouse" or "trackpad", and
+## "auto", "left" or "right". Settings › Controls.
+var pointer := "auto"
+var reel_side := "auto"
+## What Automatic has found so far, from the scrolling (PointerGuess): "mouse",
+## "trackpad", or "" before the first scroll. Kept for the next time.
+var pointer_seen := ""
+var _pointer_guess := PointerGuess.new()
 ## Every buzz played, newest last, for the tests (no controller is there).
 var buzzed: Array = []
 var _last_device := 0         # the controller used last: the one that shakes
@@ -144,6 +154,7 @@ func _input(event: InputEvent) -> void:
 	if _capture.is_valid() and _captured(event):
 		get_viewport().set_input_as_handled()
 		return
+	_see_pointer(event)
 	var now := kind
 	if event is InputEventScreenTouch or event is InputEventScreenDrag:
 		now = "mouse" if event.device == InputEvent.DEVICE_ID_EMULATION else "touch"
@@ -158,7 +169,7 @@ func _input(event: InputEvent) -> void:
 		now = "pad"
 		_last_device = event.device
 	elif event is InputEventKey and event.pressed and not event.echo:
-		now = "keys"
+		now = "mouse" if kind == "mouse" and _turns_reel(event) else "keys"
 	if now != kind:
 		_set_kind(now)
 	if event is InputEventKey and typing() and not event.is_action("ui_cancel"):
@@ -571,6 +582,52 @@ func second_keys() -> Vector2:
 	return Vector2(0.0, float(Input.is_physical_key_pressed(KEY_S)) - float(Input.is_physical_key_pressed(KEY_W)))
 
 
+## W, S and finger 2's key (fast) turn the reel for a hand that has the hook on
+## the mouse or the trackpad: pressing them doesn't make him a keyboard player.
+func _turns_reel(event: InputEventKey) -> bool:
+	if not (event.physical_keycode in [KEY_W, KEY_S] or event.is_action("finger_2")) or not _fighting():
+		return false
+	return get_tree().get_nodes_in_group("fight_stage").any(func(s): return (s as FightStage).playing_now() and s.mode != null and s.mode.strip_part() > 0.0)
+
+
+func _see_pointer(event: InputEvent) -> void:
+	var found := _pointer_guess.hear(event, Time.get_ticks_msec() / 1000.0, OS.has_feature("web"))
+	if found != "" and found != pointer_seen:
+		pointer_seen = found
+		save_controls()
+
+
+## "mouse", "trackpad", or "" when nobody can say yet.
+func pointer_now() -> String:
+	return pointer if pointer != "auto" else pointer_seen
+
+
+## Whether the reel is shown on W and S: the keyboard, a trackpad, and a
+## pointer that hasn't scrolled yet (the keys work with both).
+func reel_on_keys() -> bool:
+	return kind == "keys" or kind == "mouse" and pointer_now() != "mouse"
+
+
+## Which side of the box the reel is on: by the hand that turns it. W and S are
+## under the left hand, a thumb and the second stick are the right one's
+## (the left with Swap the sticks). Left-handed layout turns that round.
+func reel_left() -> bool:
+	if reel_side != "auto":
+		return reel_side == "left"
+	var left := kind in ["mouse", "keys"] or kind == "pad" and swap_sticks
+	return left != AccessSettings.left_handed
+
+
+func set_pointer(chosen: String) -> void:
+	pointer = chosen if chosen in ["mouse", "trackpad"] else "auto"
+	save_controls()
+
+
+func set_reel_side(chosen: String) -> void:
+	reel_side = chosen if chosen in ["left", "right"] else "auto"
+	save_controls()
+
+
 ## True while finger `n`'s button (or trigger, or key) is held.
 func finger_down(n: int) -> bool:
 	if fake.has("down%d" % n):
@@ -594,6 +651,9 @@ func load_controls() -> void:
 	hold_to_play = false
 	aim_assist = true
 	rumble = true
+	pointer = "auto"
+	reel_side = "auto"
+	pointer_seen = ""
 	if FileAccess.file_exists(CONTROLS_PATH):
 		var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(CONTROLS_PATH))
 		if typeof(data) == TYPE_DICTIONARY:
@@ -608,12 +668,19 @@ func load_controls() -> void:
 			hold_to_play = bool(data.get("hold_to_play", false))
 			aim_assist = bool(data.get("aim_assist", true))
 			rumble = bool(data.get("rumble", true))
+			pointer = _one_of(data.get("pointer"), ["mouse", "trackpad"], "auto")
+			reel_side = _one_of(data.get("reel_side"), ["left", "right"], "auto")
+			pointer_seen = _one_of(data.get("pointer_seen"), ["mouse", "trackpad"], "")
 	_apply()
 	glyphs_changed.emit()
 
 
+static func _one_of(value: Variant, of: Array, other: String) -> String:
+	return str(value) if str(value) in of else other
+
+
 func save_controls() -> void:
-	SafeFile.write(CONTROLS_PATH, JSON.stringify({"bindings": bindings, "swap_sticks": swap_sticks, "button_style": button_style, "hold_to_play": hold_to_play, "aim_assist": aim_assist, "rumble": rumble}, "\t"))
+	SafeFile.write(CONTROLS_PATH, JSON.stringify({"bindings": bindings, "swap_sticks": swap_sticks, "button_style": button_style, "hold_to_play": hold_to_play, "aim_assist": aim_assist, "rumble": rumble, "pointer": pointer, "reel_side": reel_side, "pointer_seen": pointer_seen}, "\t"))
 
 
 ## Gives `action` this one controller input or key ("pad" or "key"), in place

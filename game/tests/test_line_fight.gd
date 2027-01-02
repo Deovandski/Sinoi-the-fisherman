@@ -33,6 +33,9 @@ func _initialize() -> void:
 	_test_reel_inputs()
 	_test_reel_by_itself()
 	_test_strip()
+	_test_strip_side()
+	_test_keys_beside_the_mouse()
+	_test_pointer_guess()
 	_test_hold_to_play()
 	_test_accessibility()
 	await _test_screen()
@@ -390,6 +393,106 @@ func _test_strip() -> void:
 	_pad.fake = {}
 	_pad.use("touch")
 	held.queue_free()
+
+
+## On the side of the hand that turns it, unless a setting says otherwise.
+func _test_strip_side() -> void:
+	var stage := _stage(_fight("sabala", 0))
+	for c in [["touch", false], ["pad", false], ["mouse", true], ["keys", true]]:
+		_pad.use(c[0])
+		for handed in [false, true]:
+			AccessSettings.left_handed = handed
+			stage._process(DT)
+			var left: bool = stage.strip_rect().end.x <= stage.box_rect().position.x
+			_check(left == (c[1] != handed) and stage.strip_rect().position.x >= 0.0 and stage.strip_rect().end.x <= stage.size.x, "%s%s: the reel is on the %s" % [c[0], ", left-handed" if handed else "", "left" if c[1] != handed else "right"])
+		AccessSettings.left_handed = false
+		for side in ["left", "right"]:
+			_pad.set_reel_side(side)
+			stage._process(DT)
+			_check((stage.strip_rect().end.x <= stage.box_rect().position.x) == (side == "left"), "%s, set to %s: it's there" % [c[0], side])
+		_pad.set_reel_side("auto")
+	_pad.swap_sticks = true
+	_pad.use("pad")
+	_check(_pad.reel_left(), "Swap the sticks: the left stick turns it, so it's on the left")
+	_pad.swap_sticks = false
+	_pad.use("touch")
+	stage.queue_free()
+
+
+func _key(code: Key, down := true) -> InputEventKey:
+	var e := InputEventKey.new()
+	e.physical_keycode = code
+	e.keycode = code
+	e.pressed = down
+	return e
+
+
+## A hand on the mouse or a trackpad, the other on W and S.
+func _test_keys_beside_the_mouse() -> void:
+	_pad.use("mouse")
+	var stage := _stage(_fight("sabala", 0))
+	stage._intro_left = 0.0
+	stage._process(DT)
+	stage.mode.hover_at = Vector2(60, 100)
+	_pad._input(_key(KEY_S))
+	_check(_pad.kind == "mouse", "S in the fight: still a mouse player")
+	_pad.fake = {"second_keys": Vector2.DOWN}
+	for i in 45:
+		stage._process(DT)
+	_check(stage.mode.reel.speed > 50.0 and absf(stage.mode.hook - (100.0 - stage.mode.side / 2.0) * 120.0 / stage.mode.side) < 2.0, "S turns the reel while the mouse has the hook (%.0f, %.1f)" % [stage.mode.reel.speed, stage.mode.hook])
+	_pad.fake = {"second_keys": Vector2.UP, "down2": true}
+	for i in 45:
+		stage._process(DT)
+	_check(stage.mode.reel.speed < -125.0, "W with Shift gives line fast (%.0f)" % stage.mode.reel.speed)
+	_pad.fake = {}
+	for i in 90:
+		stage._process(DT)
+	_check(absf(stage.mode.reel.speed) < stage.mode.reel.num("still"), "and let go, it's still")
+	_pad._input(_key(KEY_LEFT))
+	_check(_pad.kind == "keys", "an arrow key: a keyboard player")
+	for left in get_nodes_in_group("fight_stage"):   # the earlier tests' too
+		left.free()
+	_pad.use("mouse")
+	_pad._input(_key(KEY_S))
+	_check(_pad.kind == "keys", "S out of a fight: a keyboard player")
+	_pad.use("touch")
+
+
+func _wheel(factor: float, button := MOUSE_BUTTON_WHEEL_DOWN) -> InputEventMouseButton:
+	var e := InputEventMouseButton.new()
+	e.button_index = button
+	e.pressed = true
+	e.factor = factor
+	return e
+
+
+func _test_pointer_guess() -> void:
+	var g := PointerGuess.new()
+	_check(g.hear(_key(KEY_A), 0.0, true) == "", "nobody knows before the first scroll")
+	_check(g.hear(_wheel(3.0), 1.0, true) == "mouse", "a browser's notch of 100 pixels: a mouse")
+	_check(PointerGuess.new().hear(_wheel(0.9), 1.0, true) == "mouse", "Firefox's 3 lines: a mouse")
+	_check(PointerGuess.new().hear(_wheel(1.0), 1.0, false) == "mouse", "a notch in the desktop build: a mouse")
+	_check(PointerGuess.new().hear(InputEventPanGesture.new(), 1.0, false) == "trackpad", "a pan gesture: a trackpad")
+	g = PointerGuess.new()
+	_check(g.hear(_wheel(0.06), 1.0, true) == "trackpad", "a few pixels: a trackpad")
+	for i in 20:
+		_check(g.hear(_wheel(4.5), 1.0 + i * 0.016, true) == "trackpad", "the big steps of the same swipe don't change that")
+	_check(g.hear(_wheel(3.0), 5.0, true) == "trackpad" and g.hear(_wheel(3.0), 6.0, true) == "mouse", "another pointer: believed the second time")
+	_check(is_equal_approx(PointerGuess.notches(_wheel(3.0), true), 1.0) and is_equal_approx(PointerGuess.notches(_wheel(0.9, MOUSE_BUTTON_WHEEL_UP), true), -1.0) and is_equal_approx(PointerGuess.notches(_wheel(1.0), false), 1.0), "a notch is a notch in every browser")
+	# The setting wins over the guess, and is kept.
+	_pad.use("mouse")
+	_pad.pointer_seen = ""
+	_check(_pad.reel_on_keys(), "not known yet: W and S, which work with both")
+	_pad.pointer_seen = "mouse"
+	_check(not _pad.reel_on_keys(), "a mouse: its wheel")
+	_pad.set_pointer("trackpad")
+	_pad.set_reel_side("right")
+	_pad.load_controls()
+	_check(_pad.pointer == "trackpad" and _pad.reel_side == "right" and _pad.pointer_seen == "mouse", "the settings and the guess are kept")
+	_check(_pad.reel_on_keys() and not _pad.reel_left(), "and they win")
+	_pad.reset_controls()
+	_check(_pad.pointer == "auto" and _pad.reel_side == "auto", "Reset to default: Automatic again")
+	_pad.use("touch")
 
 
 func _stage(m: FightMode) -> FightStage:

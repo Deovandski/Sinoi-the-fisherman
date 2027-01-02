@@ -20,6 +20,8 @@ var _swap: Button
 var _assist: Button
 var _rumble: Button
 var _styles := {}         # style -> its button
+var _pointers := {}       # "auto", "mouse", "trackpad" -> its button
+var _sides := {}          # "auto", "left", "right" -> its button
 
 
 static func show_for(from: Node) -> ControlsPanel:
@@ -98,6 +100,14 @@ func build() -> void:
 		_refresh())
 	box.add_child(_rumble)
 	box.add_child(label(tr("Rumble shakes your controller for a bite, a snapped line and a catch."), 7, Color("9fc3d6"), true))
+	# The new fishing fight's reel at a computer (Deovandski, 2027-01-02: "build a
+	# preference setting for the user to always override").
+	var saves := get_node_or_null("/root/SaveManager")
+	if saves != null and LineRules.offered(saves.data):
+		_choices(tr("Mouse or trackpad"), _pointers, ["auto", "mouse", "trackpad"], func(id): _pad().set_pointer(id))
+		box.add_child(label(tr("On a trackpad, W and S turn the reel in the new fishing fight. Automatic guesses which one you have from the way you scroll."), 7, Color("9fc3d6"), true))
+		_choices(tr("Side of the reel"), _sides, ["auto", "left", "right"], func(id): _pad().set_reel_side(id))
+		box.add_child(label(tr("Automatic puts the reel on the left of the box for a mouse, a trackpad and a keyboard, and on the right for touch and a controller."), 7, Color("9fc3d6"), true))
 	box.add_child(UiParts.small_button(tr("Reset to default"), func():
 		_pad().reset_controls()
 		_refresh()))
@@ -106,6 +116,37 @@ func build() -> void:
 	done.pressed.connect(close)
 	box.add_child(done)
 	_refresh()
+
+
+## A title and one button for each of `ids`, kept in `into`.
+func _choices(title: String, into: Dictionary, ids: Array, choose: Callable) -> void:
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 1)
+	col.add_child(label(title, 8, Color("eef6fa")))
+	var row := UiParts.flow_row()
+	for id: String in ids:
+		var b := UiParts.small_button("", func():
+			choose.call(id)
+			Sound.play("ui_tap")
+			_refresh())
+		b.toggle_mode = true
+		into[id] = b
+		row.add_child(b)
+	col.add_child(row)
+	box.add_child(col)
+
+
+static func choice_name(id: String) -> String:
+	match id:
+		"mouse":
+			return TranslationServer.translate("Mouse")
+		"trackpad":
+			return TranslationServer.translate("Trackpad")
+		"left":
+			return TranslationServer.translate("Left")
+		"right":
+			return TranslationServer.translate("Right", "the side")
+	return TranslationServer.translate("Automatic")
 
 
 ## A button style's name: Automatic, or the controller's own name.
@@ -172,6 +213,14 @@ func _refresh() -> void:
 	_rumble.text = tr("Rumble: %s") % (tr("On") if _pad().rumble else tr("Off"))
 	for style in _styles:
 		_styles[style].set_pressed_no_signal(str(_pad().button_style) == style)
+	for id in _pointers:
+		_pointers[id].text = choice_name(id)
+		_pointers[id].set_pressed_no_signal(str(_pad().pointer) == id)
+	if not _pointers.is_empty() and _pad().pointer_seen != "":
+		_pointers["auto"].text = tr("Automatic (%s)") % choice_name(_pad().pointer_seen)
+	for id in _sides:
+		_sides[id].text = choice_name(id)
+		_sides[id].set_pressed_no_signal(str(_pad().reel_side) == id)
 	# Automatic says what it found: "Automatic (Xbox)".
 	_styles["auto"].text = tr("Automatic (%s)") % style_name(ButtonGlyph.detected())
 

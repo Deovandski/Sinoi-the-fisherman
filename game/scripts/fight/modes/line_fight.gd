@@ -184,8 +184,8 @@ func _move_hand(dt: float, fingers: Dictionary) -> void:
 	if not on_box.is_empty():
 		_hand = (fingers[on_box[0]] - center()) / _u(1.0)
 		_by_arrows = false
-	elif on_mouse and not by_cpu and (on_strip(hover_at) or not _thumbs.is_empty()):
-		pass   # the mouse is at the reel: the hook stays where it was
+	elif on_mouse and not by_cpu and not _thumbs.is_empty():
+		pass   # the mouse drags the reel: the hook stays where it was
 	elif on_mouse and not by_cpu and hover_at != Vector2(-1.0, -1.0):
 		_hand = (hover_at - center()) / _u(1.0)
 	elif on_buttons and not by_cpu:
@@ -261,7 +261,7 @@ func _turn_reel(dt: float, fingers: Dictionary) -> void:
 			reel.turn(reel.wanted(), dt)
 	elif moved != INF:
 		reel.turn(moved / maxf(dt, 0.001), dt)
-	elif on_buttons and _second.y != 0.0:
+	elif (on_buttons or on_mouse) and _second.y != 0.0:
 		var key := reel.num("key_fast" if _second_fast else "key")
 		reel.turn(signf(_second.y) * key if _second_keys else _second.y * reel.num("stick"), dt)
 	else:
@@ -586,10 +586,10 @@ func draw_strip(canvas: CanvasItem, taller := 0.0) -> void:
 		canvas.draw_rect(Rect2(r.position.x + 1.0, floorf(r.position.y + y), r.size.x - 2.0, 1.0), Color(1, 1, 1, 0.07 + 0.2 * round))
 		y += step
 	var meter_w := maxf(roundf(r.size.x * 0.14), 2.0)
-	_draw_reel_speed(canvas, Rect2(r.end.x - meter_w - 2.0 if left_handed() else r.position.x + 2.0, r.position.y + 2.0, meter_w, r.size.y - 4.0), tint)
-	var mid := r.get_center() + Vector2((-1.0 if left_handed() else 1.0) * (meter_w + 1.0) / 2.0, 0.0)
+	_draw_reel_speed(canvas, Rect2(r.end.x - meter_w - 2.0 if strip_left() else r.position.x + 2.0, r.position.y + 2.0, meter_w, r.size.y - 4.0), tint)
+	var mid := r.get_center() + Vector2((-1.0 if strip_left() else 1.0) * (meter_w + 1.0) / 2.0, 0.0)
 	_draw_reel_ask(canvas, mid, r.size.x, tint)
-	_draw_reel_glyph(canvas, Vector2(mid.x, r.end.y))
+	_draw_reel_glyph(canvas, mid.x, r)
 	canvas.draw_rect(r, tint, false, 2.0 if reel.strains() or reel.in_grace() and reel.ask != LineReel.AT_WILL else 1.0)
 
 
@@ -646,10 +646,24 @@ func _draw_reel_ask(canvas: CanvasItem, mid: Vector2, wide: float, tint: Color) 
 		canvas.draw_polyline(points, tint, maxf(w * 0.5, 2.0))
 
 
-## What turns it, for a controller, the keys and a mouse, at the strip's foot.
-func _draw_reel_glyph(canvas: CanvasItem, foot: Vector2) -> void:
+## What turns it: W at the top and S at the foot of the strip, the one to press
+## bright, with Shift beside it for fast; a mouse's wheel or the second stick
+## at the foot.
+func _draw_reel_glyph(canvas: CanvasItem, x: float, r: Rect2) -> void:
 	if side < 110.0 or not (on_buttons or on_mouse) or reel_plays_itself():
 		return
+	var pad := LessonHands._pad()
+	if pad != null and pad.reel_on_keys():
+		for up: bool in [true, false]:
+			var now := reel.ask != LineReel.HOLD and (reel.ask < 0) == up
+			var list := ButtonGlyph.reel_keys(up, now and absi(reel.ask) == 2)
+			var y := r.position.y + 4.0 if up else r.end.y - 4.0
+			for t: Texture2D in list:
+				var at := Vector2(x - t.get_width() / 2.0, y if up else y - t.get_height()).round()
+				canvas.draw_texture(t, at, Color.WHITE if now else Color(1, 1, 1, 0.4))
+				y += (t.get_height() + 2.0) * (1.0 if up else -1.0)
+		return
+	var foot := Vector2(x, r.end.y)
 	if on_mouse:
 		LessonHands.mouse(canvas, foot - Vector2(0.0, 13.0), false, false, 0.8, signf(reel.wanted()))
 		return
